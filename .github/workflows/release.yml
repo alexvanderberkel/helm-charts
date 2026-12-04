@@ -50,6 +50,9 @@ jobs:
       - name: Package changed charts
         id: package
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p .cr-release-packages
           # git's null SHA is sent as github.event.before on the first push to a branch
@@ -75,6 +78,15 @@ jobs:
           while IFS= read -r chart_dir; do
             [ -z "$chart_dir" ] && continue
             [ ! -f "$chart_dir/Chart.yaml" ] && continue
+            # never republish an already released version: the release asset is
+            # immutable, so repackaging would only change the index digest/OCI tag
+            # and cause "digest mismatch" errors for consumers
+            chart_name=$(helm show chart "$chart_dir" | awk '/^name:/ { print $2 }')
+            chart_version=$(helm show chart "$chart_dir" | awk '/^version:/ { print $2 }')
+            if gh release view "${chart_name}-${chart_version}" >/dev/null 2>&1; then
+              echo "::warning title=Chart version not bumped::${chart_name} ${chart_version} is already released; skipping. Bump the version in ${chart_dir}/Chart.yaml to publish these changes."
+              continue
+            fi
             helm package --dependency-update "$chart_dir" --destination .cr-release-packages
             changed_charts='true'
           done <<< "$chart_dirs"
