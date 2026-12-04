@@ -1341,7 +1341,7 @@
 </tr>
 <tr>
 <td><code>restore.ssh.key</code></td>
-<td>Restore init container - SSH private key to scp restore.ssh.source to init container. Key should be in one line separated with \n. i.e. <code>-----BEGIN RSA PRIVATE KEY-----\n...\n...\n-----END RSA PRIVATE KEY-----</code></td>
+<td>Restore init container - SSH private key to scp restore.ssh.source to init container. Use an ed25519 key (<code>ssh-keygen -t ed25519</code>). Key should be in one line separated with \n. i.e. <code>-----BEGIN OPENSSH PRIVATE KEY-----\n...\n...\n-----END OPENSSH PRIVATE KEY-----</code></td>
 <td>string</td>
 <td><code>""</code></td>
 </tr>
@@ -2161,13 +2161,19 @@
 <td><code>haproxy.tls</code></td>
 <td>Enable TLS termination on HAproxy, This will create a volume mount</td>
 <td>object</td>
-<td><code>{"certMountPath":"/tmp/","enabled":false,"keyName":null,"secretName":""}</code></td>
+<td><code>{"certMountPath":"/tmp/","curves":"X25519MLKEM768:X25519:P-256","enabled":false,"keyName":null,"secretName":""}</code></td>
 </tr>
 <tr>
 <td><code>haproxy.tls.certMountPath</code></td>
 <td>Path to mount the secret that contains the certificates. haproxy</td>
 <td>string</td>
 <td><code>"/tmp/"</code></td>
+</tr>
+<tr>
+<td><code>haproxy.tls.curves</code></td>
+<td>TLS key exchange groups offered by HAProxy. X25519MLKEM768 is a hybrid post-quantum group (requires OpenSSL &gt;= 3.5). Set to "" to use the OpenSSL default</td>
+<td>string</td>
+<td><code>"X25519MLKEM768:X25519:P-256"</code></td>
 </tr>
 <tr>
 <td><code>haproxy.tls.enabled</code></td>
