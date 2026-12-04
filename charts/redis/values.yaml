@@ -108,6 +108,8 @@ haproxy:
     keyName:
     # -- Path to mount the secret that contains the certificates. haproxy
     certMountPath: /tmp/
+    # -- TLS key exchange groups offered by HAProxy. X25519MLKEM768 is a hybrid post-quantum group (requires OpenSSL >= 3.5). Set to "" to use the OpenSSL default
+    curves: "X25519MLKEM768:X25519:P-256"
 
   # -- Enable read-only redis-slaves
   readOnly:
@@ -923,7 +925,7 @@ tls:
 # secrets are stored into environment of init container - stored encoded on k8s
 # REQUIRED for s3 restore: AWS 'access_key' and 'secret_key' or stored in existingSecret
 # EXAMPLE source for s3 restore: 's3://bucket/dump.rdb'
-# REQUIRED for ssh restore: 'key' should be in one line including CR i.e. '-----BEGIN RSA PRIVATE KEY-----\n...\n...\n...\n-----END RSA PRIVATE KEY-----'
+# REQUIRED for ssh restore: 'key' should be an ed25519 key in one line including CR i.e. '-----BEGIN OPENSSH PRIVATE KEY-----\n...\n...\n...\n-----END OPENSSH PRIVATE KEY-----'
 # EXAMPLE source for ssh restore: 'user@server:/path/dump.rdb'
 # REQUIRED for redis restore: 'source' should be in form of redis connection uri: 'redis://[username:password@]host:port[/db]'
 # EXAMPLE source for redis restore: 'redis://username:password@localhost:6379'
@@ -949,8 +951,8 @@ restore:
     # -- Restore init container - SSH scp location of dump - i.e. user@server:/path/dump.rdb or false
     source: ""
     # -- Restore init container - SSH private key to scp restore.ssh.source to init container.
-    # Key should be in one line separated with \n.
-    # i.e. `-----BEGIN RSA PRIVATE KEY-----\n...\n...\n-----END RSA PRIVATE KEY-----`
+    # Use an ed25519 key (`ssh-keygen -t ed25519`). Key should be in one line separated with \n.
+    # i.e. `-----BEGIN OPENSSH PRIVATE KEY-----\n...\n...\n-----END OPENSSH PRIVATE KEY-----`
     key: ""
   redis:
     source: ""

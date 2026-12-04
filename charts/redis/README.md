@@ -162,7 +162,7 @@ The following table lists the configurable parameters of the Redis chart and the
 | `restore.s3.region` | Restore init container - AWS AWS_REGION to access restore.s3.source | string | `""` |
 | `restore.s3.secret_key` | Restore init container - AWS AWS_SECRET_ACCESS_KEY to access restore.s3.source | string | `""` |
 | `restore.s3.source` | Restore init container - AWS S3 location of dump - i.e. s3://bucket/dump.rdb or false | string | `""` |
-| `restore.ssh.key` | Restore init container - SSH private key to scp restore.ssh.source to init container. Key should be in one line separated with \n. i.e. `-----BEGIN RSA PRIVATE KEY-----\n...\n...\n-----END RSA PRIVATE KEY-----` | string | `""` |
+| `restore.ssh.key` | Restore init container - SSH private key to scp restore.ssh.source to init container. Use an ed25519 key (`ssh-keygen -t ed25519`). Key should be in one line separated with \n. i.e. `-----BEGIN OPENSSH PRIVATE KEY-----\n...\n...\n-----END OPENSSH PRIVATE KEY-----` | string | `""` |
 | `restore.ssh.source` | Restore init container - SSH scp location of dump - i.e. user@server:/path/dump.rdb or false | string | `""` |
 | `restore.timeout` | Timeout for the restore | int | `600` |
 | `ro_replicas` | Comma separated list of slaves which never get promoted to be master. Count starts with 0. Allowed values 1-9. i.e. 3,4 - 3th and 4th redis slave never make it to be master, where master is index 0. | string | `""` |
@@ -304,8 +304,9 @@ The following table lists the configurable parameters of the Redis chart and the
 | `haproxy.timeout.client` | haproxy.cfg `timeout client` setting | string | `"330s"` |
 | `haproxy.timeout.connect` | haproxy.cfg `timeout connect` setting | string | `"4s"` |
 | `haproxy.timeout.server` | haproxy.cfg `timeout server` setting | string | `"330s"` |
-| `haproxy.tls` | Enable TLS termination on HAproxy, This will create a volume mount | object | `{"certMountPath":"/tmp/","enabled":false,"keyName":null,"secretName":""}` |
+| `haproxy.tls` | Enable TLS termination on HAproxy, This will create a volume mount | object | `{"certMountPath":"/tmp/","curves":"X25519MLKEM768:X25519:P-256","enabled":false,"keyName":null,"secretName":""}` |
 | `haproxy.tls.certMountPath` | Path to mount the secret that contains the certificates. haproxy | string | `"/tmp/"` |
+| `haproxy.tls.curves` | TLS key exchange groups offered by HAProxy. X25519MLKEM768 is a hybrid post-quantum group (requires OpenSSL >= 3.5). Set to "" to use the OpenSSL default | string | `"X25519MLKEM768:X25519:P-256"` |
 | `haproxy.tls.enabled` | If "true" this will enable TLS termination on haproxy | bool | `false` |
 | `haproxy.tls.keyName` | Key file name | string | `nil` |
 | `haproxy.tls.secretName` | Secret containing the .pem file | string | `""` |
