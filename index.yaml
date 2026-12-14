@@ -26,6 +26,27 @@ entries:
   dawarich:
   - apiVersion: v2
     appVersion: 1.25.0
+    created: "2026-12-14T17:10:21.174935708Z"
+    dependencies:
+    - alias: redis
+      condition: redis.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.43.0
+    description: Self-hosted alternative to Google Location History.
+    digest: 60a33003badc151299ce5d47d9772e5d099d339180ad205ba94f3d5e1bf5e9bb
+    maintainers:
+    - email: alex@alex-esseling.de
+      name: alexvanderberkel
+    name: dawarich
+    sources:
+    - https://dawarich.app
+    type: application
+    urls:
+    - https://github.com/alexvanderberkel/helm-charts/releases/download/dawarich-2.3.34/dawarich-2.3.34.tgz
+    version: 2.3.34
+  - apiVersion: v2
+    appVersion: 1.25.0
     created: "2026-12-11T20:08:37.509205977Z"
     dependencies:
     - alias: redis
@@ -1211,4 +1232,4 @@ entries:
     urls:
     - https://github.com/alexvanderberkel/helm-charts/releases/download/redis-ha-4.34.10/redis-ha-4.34.10.tgz
     version: 4.34.10
-generated: "2026-12-13T12:28:57.541706002Z"
+generated: "2026-12-14T17:10:21.169637658Z"
