@@ -2,13 +2,13 @@ apiVersion: v2
 name: dawarich
 description: "Self-hosted alternative to Google Location History."
 type: application
-version: 2.3.34
+version: 2.3.35
 # renovate datasource=docker depName=docker.io/freikin/dawarich
 appVersion: "1.25.0"
 dependencies:
   - name: redis-ha
     repository: https://dandydeveloper.github.io/charts
-    version: 4.43.0
+    version: 4.51.0
     condition: redis.enabled
     alias: redis
 sources:
