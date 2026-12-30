@@ -835,6 +835,29 @@ entries:
   redis-ha:
   - apiVersion: v2
     appVersion: 8.12.2
+    created: "2026-12-30T06:37:16.345647483Z"
+    description: This Helm chart provides a highly available Redis implementation
+      with a master/slave configuration and uses Sentinel sidecars for failover management
+    digest: 2146e3c35788fe0b85a4bd4974e0d93fe2db8259c2006f806ecd1b23133f9c16
+    home: https://redis.io/
+    icon: https://img.icons8.com/external-tal-revivo-shadow-tal-revivo/24/external-redis-an-in-memory-data-structure-project-implementing-a-distributed-logo-shadow-tal-revivo.png
+    keywords:
+    - redis
+    - keyvalue
+    - database
+    maintainers:
+    - email: alex@alex-esseling.de
+      name: alexvanderberkel
+    name: redis-ha
+    sources:
+    - https://redis.io/download
+    - https://github.com/alexvanderberkel/charts/blob/master/charts/redis-ha
+    - https://github.com/oliver006/redis_exporter
+    urls:
+    - https://github.com/alexvanderberkel/helm-charts/releases/download/redis-ha-4.38.4/redis-ha-4.38.4.tgz
+    version: 4.38.4
+  - apiVersion: v2
+    appVersion: 8.12.2
     created: "2026-12-13T12:28:57.544811133Z"
     description: This Helm chart provides a highly available Redis implementation
       with a master/slave configuration and uses Sentinel sidecars for failover management
@@ -1316,4 +1339,4 @@ entries:
     urls:
     - https://github.com/alexvanderberkel/helm-charts/releases/download/redis-ha-4.34.10/redis-ha-4.34.10.tgz
     version: 4.34.10
-generated: "2026-12-26T13:14:51.874126993Z"
+generated: "2026-12-30T06:37:16.344009221Z"
