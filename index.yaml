@@ -25,6 +25,27 @@ entries:
     version: 1.2.0
   dawarich:
   - apiVersion: v2
+    appVersion: 1.26.6
+    created: "2026-12-30T06:38:21.232887833Z"
+    dependencies:
+    - alias: redis
+      condition: redis.enabled
+      name: redis-ha
+      repository: https://dandydeveloper.github.io/charts
+      version: 4.53.0
+    description: Self-hosted alternative to Google Location History.
+    digest: f1cfbfaac7ce311fa685fcffaa6c0f301ad47505b699378cd700977b9a0df379
+    maintainers:
+    - email: alex@alex-esseling.de
+      name: alexvanderberkel
+    name: dawarich
+    sources:
+    - https://dawarich.app
+    type: application
+    urls:
+    - https://github.com/alexvanderberkel/helm-charts/releases/download/dawarich-2.3.40/dawarich-2.3.40.tgz
+    version: 2.3.40
+  - apiVersion: v2
     appVersion: 1.26.4
     created: "2026-12-26T13:14:51.877558351Z"
     dependencies:
@@ -487,42 +508,6 @@ entries:
           url: https://github.com/alexvanderberkel/charts/tree/main/charts/gotify
     apiVersion: v2
     appVersion: 3.2.0
-    created: "2026-12-30T06:37:48.731645626Z"
-    dependencies:
-    - name: common
-      repository: https://bjw-s-labs.github.io/helm-charts
-      version: 5.5.2
-    description: A simple server for sending and receiving messages in real-time per
-      WebSocket. (Includes a sleek web-ui)
-    digest: 4af353b7780b3719fd879da0977f2a388f9e99880080ba58f3695a5424a083ad
-    home: https://charts.esseling.photos/charts/gotify/
-    icon: https://raw.githubusercontent.com/alexvanderberkel/helm-charts/refs/heads/main/charts/gotify/icon.svg
-    keywords:
-    - notifications
-    kubeVersion: '>=1.22.0-0'
-    maintainers:
-    - email: alex@alex-esseling.de
-      name: alexvanderberkel
-    name: gotify
-    sources:
-    - https://github.com/gotify/server
-    type: application
-    urls:
-    - https://github.com/alexvanderberkel/helm-charts/releases/download/gotify-0.7.5/gotify-0.7.5.tgz
-    version: 0.7.5
-  - annotations:
-      artifacthub.io/changes: |-
-        - kind: changed
-          description: Update ghcr.io/gotify/server docker tag to v3.0.0
-        - kind: fixed
-          description: Use emptyDir volume for data directory to fix permission denied error with Gotify 3.0.0
-      artifacthub.io/links: |-
-        - name: App Source
-          url: https://github.com/gotify/server
-        - name: Chart Source
-          url: https://github.com/alexvanderberkel/charts/tree/main/charts/gotify
-    apiVersion: v2
-    appVersion: 3.2.0
     created: "2026-12-11T20:09:21.022172512Z"
     dependencies:
     - name: common
@@ -869,6 +854,29 @@ entries:
     - https://github.com/alexvanderberkel/helm-charts/releases/download/redis-2.2.0/redis-2.2.0.tgz
     version: 2.2.0
   redis-ha:
+  - apiVersion: v2
+    appVersion: 8.12.2
+    created: "2026-12-30T06:37:16.345647483Z"
+    description: This Helm chart provides a highly available Redis implementation
+      with a master/slave configuration and uses Sentinel sidecars for failover management
+    digest: 2146e3c35788fe0b85a4bd4974e0d93fe2db8259c2006f806ecd1b23133f9c16
+    home: https://redis.io/
+    icon: https://img.icons8.com/external-tal-revivo-shadow-tal-revivo/24/external-redis-an-in-memory-data-structure-project-implementing-a-distributed-logo-shadow-tal-revivo.png
+    keywords:
+    - redis
+    - keyvalue
+    - database
+    maintainers:
+    - email: alex@alex-esseling.de
+      name: alexvanderberkel
+    name: redis-ha
+    sources:
+    - https://redis.io/download
+    - https://github.com/alexvanderberkel/charts/blob/master/charts/redis-ha
+    - https://github.com/oliver006/redis_exporter
+    urls:
+    - https://github.com/alexvanderberkel/helm-charts/releases/download/redis-ha-4.38.4/redis-ha-4.38.4.tgz
+    version: 4.38.4
   - apiVersion: v2
     appVersion: 8.12.2
     created: "2026-12-13T12:28:57.544811133Z"
@@ -1352,4 +1360,4 @@ entries:
     urls:
     - https://github.com/alexvanderberkel/helm-charts/releases/download/redis-ha-4.34.10/redis-ha-4.34.10.tgz
     version: 4.34.10
-generated: "2026-12-30T06:37:48.726800995Z"
+generated: "2026-12-30T06:38:21.229646304Z"
